@@ -7,9 +7,9 @@ $movies = R::find('movie', 'true');
 echo "<pre>\n";
 
 foreach ($movies as $imovie) {
-    echo '--' . $imovie->title . "\n";
+    echo '--' . esc($imovie->title) . "\n";
     foreach ($imovie->ownCharacterList as $icharacter) {
-        echo $icharacter->name . "\n";
+        echo esc($icharacter->name) . "\n";
     }
 }
 
